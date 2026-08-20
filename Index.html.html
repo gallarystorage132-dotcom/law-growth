@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law and Growth Economics — The Double Trust Dilemma, Explained Simply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2efe6;
+  --paper-deep:#e9e3d3;
+  --ink:#211f1a;
+  --ink-soft:#59564a;
+  --rule:#d6cfb8;
+
+  --found:#33546b;   --found-bg:#dde8ee;
+  --dilemma:#a3781f; --dilemma-bg:#f5ecd3;
+  --wealth:#9c3a26;  --wealth-bg:#f4ddd3;
+  --contract:#1f6f68;--contract-bg:#dcefec;
+  --bank:#3f6b34;    --bank-bg:#e2ecda;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:17px; line-height:1.72;}
+::selection{background:#e2cf95;}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif; font-weight:600; color:var(--ink); letter-spacing:-0.01em;}
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);}
+
+.shell{display:grid; grid-template-columns:280px 1fr; min-height:100vh;}
+@media(max-width:900px){.shell{grid-template-columns:1fr;} .sidebar{position:static; height:auto; border-right:none; border-bottom:1px solid var(--rule);}}
+.sidebar{position:sticky; top:0; height:100vh; overflow-y:auto; border-right:1px solid var(--rule); background:var(--paper-deep); padding:26px 20px 60px;}
+.sidebar-title{font-family:'Fraunces',serif; font-size:18px; font-weight:700; margin:0 0 3px;}
+.sidebar-sub{font-size:12px; color:var(--ink-soft); margin-bottom:20px; font-family:'JetBrains Mono',monospace;}
+.nav-group-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin:18px 0 7px; padding-left:10px; opacity:.8;}
+.nav-link{display:block; text-decoration:none; color:var(--ink); font-size:13.8px; padding:6px 10px; border-radius:6px; border-left:3px solid transparent; transition:background .15s,border-color .15s;}
+.nav-link:hover{background:#ddd0aa;}
+.nav-link.active{background:#ddd0aa; border-left-color:var(--wealth); font-weight:600;}
+
+main{padding:0;}
+.hero{padding:60px 54px 36px; max-width:920px; border-bottom:1px solid var(--rule);}
+@media(max-width:700px){.hero{padding:40px 20px 26px;}}
+.hero h1{font-size:clamp(30px,4.2vw,46px); line-height:1.1; margin:12px 0 16px;}
+.hero p.lede{font-size:18.5px; color:var(--ink-soft); max-width:660px; margin:0 0 10px;}
+.hero p.lede2{font-size:15.5px; color:var(--ink-soft); max-width:660px; margin:0 0 26px; font-style:italic;}
+
+section.block{max-width:920px; padding:48px 54px; border-bottom:1px solid var(--rule); scroll-margin-top:16px;}
+@media(max-width:700px){section.block{padding:32px 20px;}}
+section.block .eyebrow{margin-bottom:8px;}
+section.block h2{font-size:clamp(23px,2.8vw,30px); margin:0 0 6px;}
+section.block .sub{color:var(--ink-soft); font-size:15px; margin-bottom:22px; font-style:italic;}
+section.block p{margin:0 0 15px;}
+section.block h3{font-size:18.5px; margin:26px 0 9px;}
+section.block h4{font-size:16px; margin:18px 0 7px;}
+
+.callout{background:var(--paper-deep); border-left:4px solid var(--ink); padding:15px 19px; margin:16px 0; border-radius:0 8px 8px 0; font-size:15px;}
+.callout .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); display:block; margin-bottom:6px;}
+.example{background:#fffef9; border:1px dashed var(--rule); padding:14px 18px; margin:15px 0; border-radius:8px; font-size:14.8px;}
+.example .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); display:block; margin-bottom:6px;}
+.eli5{background:#fbf5e6; border:1px solid #e6d69a; padding:14px 18px; margin:15px 0; border-radius:8px; font-size:14.8px;}
+.eli5 .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#8a6d1f; display:block; margin-bottom:6px;}
+
+ul.plain,ol.plain{padding-left:21px; margin:13px 0;}
+ul.plain li,ol.plain li{margin-bottom:8px;}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0;}
+.chip{font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:5px 11px; border-radius:20px; border:1px solid var(--rule); background:var(--paper-deep);}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:18px 0;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:18px 0;}
+@media(max-width:760px){.three-col{grid-template-columns:1fr;}}
+.col-card{padding:16px 18px; border-radius:10px; border:1px solid var(--rule); background:#fffef9;}
+.col-card h4{margin-top:0;}
+table.data{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;}
+table.data th,table.data td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+table.data th{background:var(--paper-deep); font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em;}
+table.data tr:nth-child(even) td{background:#fbf8f0;}
+
+.step-list{counter-reset:step; padding-left:0; list-style:none; margin:18px 0;}
+.step-list li{position:relative; padding:4px 0 16px 42px; border-left:2px solid var(--rule); margin-left:13px;}
+.step-list li:last-child{border-left-color:transparent; padding-bottom:0;}
+.step-list li::before{counter-increment:step; content:counter(step); position:absolute; left:-14px; top:0; width:27px; height:27px; border-radius:50%; background:var(--ink); color:var(--paper); font-family:'JetBrains Mono',monospace; font-size:12.5px; display:flex; align-items:center; justify-content:center;}
+.step-list h4{margin:0 0 4px;}
+.step-list p{margin:0;}
+
+.diagram-wrap{margin:20px 0; text-align:center;}
+.diagram-wrap svg{max-width:100%; height:auto;}
+.diagram-caption{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-soft); margin-top:9px;}
+
+section.found{border-top:6px solid var(--found);}
+section.dilemma{border-top:6px solid var(--dilemma);}
+section.wealth{border-top:6px solid var(--wealth);}
+section.contract{border-top:6px solid var(--contract);}
+section.bank{border-top:6px solid var(--bank);}
+
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 10px; border-radius:5px; color:#fff; margin-bottom:14px; letter-spacing:.05em;}
+.badge.found{background:var(--found);}
+.badge.dilemma{background:var(--dilemma);}
+.badge.wealth{background:var(--wealth);}
+.badge.contract{background:var(--contract);}
+.badge.bank{background:var(--bank);}
+
+.timeline{display:flex; align-items:stretch; gap:0; margin:30px 0 8px; overflow-x:auto; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);}
+.tl-node{flex:1; min-width:150px; padding:14px 13px; border-right:1px solid var(--rule); text-decoration:none; color:var(--ink); position:relative; transition:background .15s;}
+.tl-node:last-child{border-right:none;}
+.tl-node:hover{background:var(--paper-deep);}
+.tl-era{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.07em;}
+.tl-name{font-family:'Fraunces',serif; font-weight:700; font-size:15px; margin-top:4px;}
+.tl-dot{position:absolute; top:-2px; left:0; width:100%; height:4px;}
+
+footer{padding:44px 54px 90px; max-width:920px; color:var(--ink-soft); font-size:13.5px;}
+.jump-top{position:fixed; bottom:22px; right:22px; background:var(--ink); color:var(--paper); width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:17px; opacity:0; pointer-events:none; transition:opacity .2s; box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.jump-top.show{opacity:1; pointer-events:auto;}
+.quiz-box{background:var(--paper-deep); border-radius:10px; padding:18px 20px; margin:18px 0; border:1px solid var(--rule);}
+.quiz-box .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft);}
+.quiz-box p{margin:8px 0 0;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-title">Law &amp; Growth</div>
+  <div class="sidebar-sub">The Double Trust Dilemma — slide by slide</div>
+
+  <div class="nav-group-label">Part I — Why Law Matters</div>
+  <a class="nav-link" href="#s2">2. Causes of Development</a>
+  <a class="nav-link" href="#s3">3. Ideas and Capital</a>
+  <a class="nav-link" href="#s4">4. Innovative Ventures</a>
+  <a class="nav-link" href="#s5">5. Legal Solutions</a>
+  <a class="nav-link" href="#s6">6. Real-World Examples</a>
+  <a class="nav-link" href="#s7">7. Law &amp; Scale of Activity</a>
+  <a class="nav-link" href="#s8">8. Combining Idea + Capital</a>
+
+  <div class="nav-group-label">Part II — The Double Trust Dilemma</div>
+  <a class="nav-link" href="#s9">9. The Dilemma Itself</a>
+  <a class="nav-link" href="#s10">10. Letter of Credit</a>
+  <a class="nav-link" href="#s11">11. Three Phases of Finance</a>
+  <a class="nav-link" href="#s12">12. Scale of Business</a>
+  <a class="nav-link" href="#s1314">13–14. Life Cycle of a Venture</a>
+  <a class="nav-link" href="#s1516">15–16. The Game Tree</a>
+
+  <div class="nav-group-label">Part III — Makers, Takers &amp; IP</div>
+  <a class="nav-link" href="#s17">17. Makers &amp; Takers</a>
+  <a class="nav-link" href="#s18">18. Takers of Wealth</a>
+  <a class="nav-link" href="#s19">19. Keeping What You Make: IPR</a>
+  <a class="nav-link" href="#s20">20. Conflicting Interests</a>
+  <a class="nav-link" href="#s21">21. WTO and WIPO Bargain</a>
+  <a class="nav-link" href="#s22">22. Enforcement &amp; China</a>
+
+  <div class="nav-group-label">Part IV — Contracts &amp; Sanctions</div>
+  <a class="nav-link" href="#s23">23. Doing What You Say</a>
+  <a class="nav-link" href="#s24">24. Contracts and Sanctions</a>
+  <a class="nav-link" href="#s25">25. Pros &amp; Cons of Relational Deals</a>
+  <a class="nav-link" href="#s26">26. Private Contracts</a>
+  <a class="nav-link" href="#s27">27. Efficacy of Private Contract</a>
+  <a class="nav-link" href="#s28">28. Specific Performance → Damages</a>
+  <a class="nav-link" href="#s29">29. Public Contracts</a>
+  <a class="nav-link" href="#s30">30. Standardization</a>
+  <a class="nav-link" href="#s31">31. Price &amp; Non-Price Terms</a>
+
+  <div class="nav-group-label">Part V — Finance &amp; Banking</div>
+  <a class="nav-link" href="#s32">32. Finance and Banking</a>
+  <a class="nav-link" href="#s33">33. Relational Banking</a>
+  <a class="nav-link" href="#s34">34. Expanding the Circle</a>
+  <a class="nav-link" href="#s35">35. Commercial Banking</a>
+  <a class="nav-link" href="#s36">36. Investment Banking</a>
+  <a class="nav-link" href="#s37">37. Solving Double Trust</a>
+  <a class="nav-link" href="#s38">38. Alignment of Interests</a>
+  <a class="nav-link" href="#s39">39. Law Tilts Finance</a>
+  <a class="nav-link" href="#s40">40. Cost of Bank Credit</a>
+
+  <div class="nav-group-label">Wrap-up</div>
+  <a class="nav-link" href="#summary">Everything on One Page</a>
+</nav>
+
+<main>
+
+  <div class="hero">
+    <span class="eyebrow">Study notes · Robert Cooter's "Double Trust Dilemma"</span>
+    <h1>Law and Growth Economics, explained like you're starting from zero</h1>
+    <p class="lede">This page walks through every single slide of your PPT, in the same order, and explains it in the simplest English possible — like you have never studied economics before. Every idea gets a plain-language explanation plus a simple, everyday example.</p>
+    <p class="lede2">Nothing is shortened just because the original slide was short. If a slide had two lines, you still get the full "why," "how," and "example" for those two lines.</p>
+
+    <div class="timeline">
+      <a class="tl-node" href="#s2"><span class="tl-dot" style="background:var(--found)"></span><div class="tl-era">Part I</div><div class="tl-name">Why Law Matters</div></a>
+      <a class="tl-node" href="#s9"><span class="tl-dot" style="background:var(--dilemma)"></span><div class="tl-era">Part II</div><div class="tl-name">The Double Trust Dilemma</div></a>
+      <a class="tl-node" href="#s17"><span class="tl-dot" style="background:var(--wealth)"></span><div class="tl-era">Part III</div><div class="tl-name">Makers, Takers &amp; IP</div></a>
+      <a class="tl-node" href="#s23"><span class="tl-dot" style="background:var(--contract)"></span><div class="tl-era">Part IV</div><div class="tl-name">Contracts &amp; Sanctions</div></a>
+      <a class="tl-node" href="#s32"><span class="tl-dot" style="background:var(--bank)"></span><div class="tl-era">Part V</div><div class="tl-name">Finance &amp; Banking</div></a>
+    </div>
+    <div class="diagram-caption">Tap any part above to jump straight to it.</div>
+
+    <div class="eli5" style="margin-top:28px;">
+      <span class="label">Before you start — the ONE idea holding the whole deck together</span>
+      <p style="margin:0;">Imagine two people. Person A has a brilliant business idea but no money. Person B has money but no idea. For both of them to become rich, they must team up. But here's the catch: <strong>Person A is scared Person B will steal the idea</strong>, and <strong>Person B is scared Person A will run away with the money</strong>. This mutual fear is called the <strong>"Double Trust Dilemma."</strong> The entire deck is about one single question: <em>how does the law solve this fear, so that ideas and money can safely team up and grow a country's economy?</em> Keep this picture in your head — every slide from here on is just a different angle on this same problem.</p>
+    </div>
+
+    <div class="diagram-wrap" style="margin-top:24px;">
+      <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="80" width="180" height="70" rx="14" fill="#f5ecd3" stroke="#a3781f" stroke-width="2"/>
+        <text x="120" y="110" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="15" fill="#241f18">Innovator</text>
+        <text x="120" y="130" text-anchor="middle" font-family="Source Serif 4, serif" font-size="12" fill="#59564a">has the idea</text>
+        <rect x="410" y="80" width="180" height="70" rx="14" fill="#dde8ee" stroke="#33546b" stroke-width="2"/>
+        <text x="500" y="110" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="15" fill="#241f18">Financier</text>
+        <text x="500" y="130" text-anchor="middle" font-family="Source Serif 4, serif" font-size="12" fill="#59564a">has the capital</text>
+        <path d="M212,100 C280,70 340,70 408,100" fill="none" stroke="#9c3a26" stroke-width="2" marker-end="url(#a3)"/>
+        <text x="310" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9c3a26">fears idea will be stolen</text>
+        <path d="M408,132 C340,165 280,165 212,132" fill="none" stroke="#9c3a26" stroke-width="2" marker-end="url(#a3)"/>
+        <text x="310" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9c3a26">fears money will be stolen</text>
+        <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9c3a26"/></marker></defs>
+      </svg>
+      <div class="diagram-caption">Fig. 0 — The Double Trust Dilemma, in one picture. Law's whole job in this deck is to make both these fears go away.</div>
+    </div>
+  </div>
+
+  <!-- ================= PART I ================= -->
+
+  <section class="block found" id="s2">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 2</span>
+    <h2>Causes of Development: Economic or Legal?</h2>
+    <p>Why are some countries rich and others poor? The obvious, textbook answer is: <strong>economic causes</strong> — things like new technology, people saving money instead of spending it all, people learning new skills (this is called "investment in human capital"), and businesses getting bigger and more efficient as they grow ("economies of scale").</p>
+    <p>The slide also notes something extra: in some countries, people are simply more innovative, save more, work harder, and are more willing to take business risks. That sounds like it's about the people themselves — their culture or personality.</p>
+    <p>But then the slide gives the real answer this whole deck is built on: the true difference between rich and poor nations is not really about people being smarter or harder-working. It is about whether a country has a proper, working <strong>set of laws and administrative institutions</strong> — rules of the game — that actually encourage people to innovate, specialise in what they're good at, trade with each other, and invest their money.</p>
+    <div class="eli5">
+      <span class="label">In the simplest words possible</span>
+      <p style="margin:0;">Think of two identical twins. Twin A is born in a country where, if he starts a shop, the government will protect his shop, courts will make sure people pay him what they owe, and he can easily borrow money to expand. Twin B is born in a country where none of this works — anyone can grab his shop, no court will help him get paid, and no bank will lend him money safely. Twin A will very likely end up richer than Twin B — not because he is smarter, but because the <em>rules around him</em> were better. That's the whole argument of this slide.</p>
+    </div>
+  </section>
+
+  <section class="block found" id="s3">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 3</span>
+    <h2>Ideas and Capital</h2>
+    <p>This slide makes a comparison across 300 years of history to show that the "idea + money" problem is not new. In the 1600s, European trading companies sent ships on spice voyages to Asia. In the 1900s and 2000s, people start technology startups (think of a small team building an app). On the surface these look completely different. But look closer, and both involve the exact same four ingredients:</p>
+    <ul class="plain">
+      <li><strong>Secrets</strong> — the exact trade route to the spice islands, or the exact code/algorithm of the app, is something valuable that the owner doesn't want to reveal too early.</li>
+      <li><strong>Up-front investment</strong> — you need to pay for the ship and its crew before you earn anything, just like you need to pay programmers and rent an office before an app earns money.</li>
+      <li><strong>High risk</strong> — the ship could sink in a storm; the startup could simply fail to attract users.</li>
+      <li><strong>High return</strong> — if the ship comes back full of valuable spices, the profit is huge; if the app becomes the next big hit, the profit is also huge.</li>
+    </ul>
+    <p>The slide adds that many ordinary businesses (not just dramatic ones like ship voyages or tech startups) show these same four features, just in a milder, "muted" form.</p>
+    <div class="example">
+      <span class="label">Example</span>
+      A small entrepreneur wanting to open India's first authentic Korean-style bakery in her city has a "secret" (her recipe and supplier contacts), needs up-front money for equipment, faces the risk that nobody in her city may like Korean pastries, but stands to make a good profit if it becomes popular. It's the same basic pattern as the spice ship, just smaller and less dramatic.
+    </div>
+  </section>
+
+  <section class="block found" id="s4">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 4</span>
+    <h2>Innovative Ventures</h2>
+    <p>In every single country — rich or poor — economic growth happens because of <strong>innovative ventures</strong>: new businesses or new ways of doing business that didn't exist before. But "innovation" doesn't only mean inventing a new gadget. The slide names three different forms innovation can take:</p>
+    <div class="three-col">
+      <div class="col-card"><h4>Technology</h4><p style="margin:0;">A genuinely new product or process — like a new type of engine, or a new phone.</p></div>
+      <div class="col-card"><h4>Organizations</h4><p style="margin:0;">A new way of structuring a business — for example, a new way of managing gig workers and delivery riders that didn't exist before food-delivery apps were invented.</p></div>
+      <div class="col-card"><h4>Markets</h4><p style="margin:0;">Finding a new group of customers or a new place to sell — for example, an Indian handicraft seller discovering she can sell directly to customers in Europe through an online marketplace.</p></div>
+    </div>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">"Innovation" doesn't just mean a scientist inventing something in a lab. Even finding a smarter way to run your existing shop, or discovering a whole new set of customers you never sold to before, counts as innovation for this deck's purposes.</p></div>
+  </section>
+
+  <section class="block found" id="s5">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 5</span>
+    <h2>Legal Solutions</h2>
+    <p>Here is the central claim of the entire deck, stated directly: <strong>nations are poor because their economies fail to innovate and grow.</strong> Once the basic economic ingredients are present (savings, skills, technology — from Slide 2), <strong>law moves to the foreground</strong> and starts having a huge effect on whether growth actually happens.</p>
+    <p>The slide gives a memorable comparison: <em>"Good law is like a transmission that engages the spin of business to move the economy forward."</em></p>
+    <div class="eli5">
+      <span class="label">Unpacking the car analogy</span>
+      <p style="margin:0;">Think of a car. The <strong>engine</strong> is the raw energy of business — people's hard work, savings, and good ideas, all spinning fast, ready to go. But an engine that is spinning on its own, disconnected from the wheels, doesn't move the car anywhere — the energy is wasted. The <strong>transmission (gearbox)</strong> is what actually connects that spinning engine to the wheels, so the energy turns into forward motion. In this analogy, <strong>law is the transmission.</strong> A country can have plenty of "engine" — hardworking, clever, risk-taking people — but if the law doesn't connect that energy properly to real economic output, the country doesn't move forward.</p>
+    </div>
+    <p>The slide's final, most important sentence: sustained growth in developing countries happens through innovation in markets and organizations, but innovation always creates a "trust problem" between the person with the idea (the innovator) and the person with the money (the financier) — and the best solutions to that trust problem are, necessarily, <strong>legal</strong> solutions. This sets up the "Double Trust Dilemma," which the rest of the deck is built around (see Part II).</p>
+  </section>
+
+  <section class="block found" id="s6">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 6</span>
+    <h2>Real-World Examples of Weak Law</h2>
+    <p>To prove that "weak law = poverty" isn't just a theory, the slide gives two real examples of how missing or bad law directly caused poverty in recent history.</p>
+    <h3>Example 1 — African Diamonds</h3>
+    <p>In parts of central Africa, there was no reliable, peaceful system of property rights over diamond mines — essentially, anarchy (lawlessness) ruled instead. The slide argues that if this anarchy were replaced with a secure property-rights system, these nations could mine diamonds using better technology, export them properly through normal legal trade channels, and receive the actual world price for them. Instead, because of the lack of law, profits often went to armed groups ("thugs") who committed serious human-rights abuses to control the mines — these are sometimes called "blood diamonds" or "conflict diamonds" in general knowledge.</p>
+    <h3>Example 2 — The Moscow "Security Tax"</h3>
+    <p>In Moscow, in a period of weak state law enforcement, criminal gangs would charge local businesses a kind of informal protection fee just to be left alone — the slide calls this a <strong>"security tax."</strong> The point being made is that this criminal "tax" ends up being much higher than the cost of security a properly functioning state would normally provide (through police and courts) for far less money.</p>
+    <div class="eli5">
+      <span class="label">In the simplest words possible</span>
+      <p style="margin:0;">Imagine a shopkeeper in a city with a working police force pays a small, fixed amount in taxes every year, and in return the police protect his shop from thieves. Now imagine a shopkeeper in a city with no working police force — instead, a local gang demands a much bigger "protection fee" every month, or they will vandalise his shop themselves. The second shopkeeper is paying far more for far worse protection — purely because proper law and order don't exist where he is.</p>
+    </div>
+  </section>
+
+  <section class="block found" id="s7">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 7</span>
+    <h2>Law and the Scale of Economic Activity</h2>
+    <p>In countries where legal institutions are weak, people can usually only safely do business with people they already personally know and trust — mainly relatives and close friends. This is called relying on "personal ties."</p>
+    <p>The problem: <strong>most people simply do not have enough relatives and friends</strong> to reach the scale of business needed to become genuinely wealthy. If weak contract law means you can only trade with people you personally know, your trade stays small and local, and your business/organization stays small too.</p>
+    <p>Good property and contract law fix this by lowering the cost of "monitoring" — that is, making it cheap and reliable to check that a stranger will actually keep their promise. Once monitoring strangers becomes cheap and reliable, cooperation can extend beyond just relatives and friends, to strangers — and this is exactly what allows for large, spread-out (dispersed) production, big organizations, and wide (even nationwide or global) markets.</p>
+    <div class="example">
+      <span class="label">Example</span>
+      A small tailor who can only get cloth on credit from his cousin, and can only sell finished clothes to neighbours he personally knows, will always stay a small tailor. A large clothing company like a big Indian textile brand, on the other hand, buys cloth from thousands of suppliers it has never personally met and sells to millions of customers it has never met either — this is only possible because contract law and property law make it safe to deal with total strangers.
+    </div>
+  </section>
+
+  <section class="block found" id="s8">
+    <span class="badge found">Part I · Why Law Matters</span>
+    <span class="eyebrow">Slide 8</span>
+    <h2>Combining a New Idea and Capital: Legal Solutions</h2>
+    <p>Launching any innovative business venture requires two things coming together: <strong>a new idea</strong> and <strong>capital (money)</strong>. To combine these two things safely, people need law — specifically, the law of <strong>property</strong>, the law of <strong>contracts</strong>, and the law of <strong>business</strong> (such as company law).</p>
+    <p>The slide lists four specific legal jobs that make this combination possible and, together, form the story of how law promotes growth in developing countries:</p>
+    <ul class="plain">
+      <li><strong>Securing property</strong> — making sure what you own actually stays yours.</li>
+      <li><strong>Enforcing contracts</strong> — making sure promises people make to each other are actually kept, or compensated for if broken.</li>
+      <li><strong>Providing financial integrity</strong> — making sure the financial system (banks, markets) is honest and reliable.</li>
+      <li><strong>Protecting outsiders from the firm's insiders</strong> — making sure the managers/owners of a company cannot simply cheat the shareholders or investors who gave it money.</li>
+    </ul>
+    <p>Together, this is what "proximately" (directly, in the immediate sense) causes sustained economic growth — innovative business ventures, made possible by these legal building blocks.</p>
+  </section>
+
+  <!-- ================= PART II ================= -->
+
+  <section class="block dilemma" id="s9">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slide 9</span>
+    <h2>The Double Trust Dilemma of Innovation</h2>
+    <p>This is the single most important slide in the whole deck — the idea everything else builds on. Every innovative venture, whether it's about markets, organizations, or technology (Slide 4), runs into the exact same underlying economic problem: <strong>ideas and capital are naturally separated, and they "repel" each other</strong> — meaning the person with the idea and the person with the money don't automatically trust each other enough to team up.</p>
+    <p>Here's exactly why: the <strong>innovator</strong> (person with the idea) must trust the <strong>investor</strong> (person with the money) not to steal the idea once it's explained to them. At the very same time, the investor must trust the innovator not to simply take the money and disappear, or waste it, without actually building anything.</p>
+    <p>Because both sides have to trust each other, and both fears are equally real, the deck calls this the <strong>"double trust dilemma of innovation."</strong> The slide notes this is really "a new name for an underdeveloped idea" — meaning the underlying problem has long been studied in economics, but Cooter is giving it a clear, memorable label.</p>
+    <div class="eli5">
+      <span class="label">In the simplest words possible — think of Shark Tank</span>
+      <p style="margin:0;">Picture a contestant on a business reality show like Shark Tank walking in to pitch her idea to an investor. She's nervous about explaining her full idea in detail, because what if the investor just says "no thanks" on the show and then quietly builds the exact same product with someone else, cutting her out entirely? Meanwhile, the investor is nervous too — what if he hands over his money, and the contestant just spends it on herself and never actually builds the business? <strong>Both sides are afraid of being cheated by the other — that's the double trust dilemma.</strong> The rest of this deck is about how law is used to make both of them feel safe enough to actually shake hands on the deal.</p>
+    </div>
+  </section>
+
+  <section class="block dilemma" id="s10">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slide 10</span>
+    <h2>Letter of Credit — A Real Legal Solution</h2>
+    <p>This slide gives a concrete, real-world example of how law solves a version of the double trust dilemma in international trade.</p>
+    <p>Imagine a buyer in Argentina wants to buy machine tools from a seller in Germany. The buyer is scared the seller might take the payment and never actually ship the machines. At the very same time, the seller is scared the buyer might receive the machines and simply never pay for them. Neither side wants to go first, because going first means being vulnerable to the other side cheating.</p>
+    <p>Contract law and banking institutions solve this together, through something called a <strong>"letter of credit":</strong></p>
+    <ol class="step-list">
+      <li><h4>The buyer deposits the money at an international bank</h4><p>Instead of paying the seller directly, the Argentine buyer puts the full purchase price into a trusted bank.</p></li>
+      <li><h4>The seller ships the goods</h4><p>Knowing the money is safely sitting in the bank, the German seller now feels confident enough to ship the machine tools.</p></li>
+      <li><h4>The seller presents proof of delivery</h4><p>The seller shows the bank documents proving the goods were actually delivered to the agreed place.</p></li>
+      <li><h4>The bank releases the money</h4><p>Only once this proof is verified does the bank hand the payment over to the seller.</p></li>
+    </ol>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">This is exactly like how online shopping platforms in India hold your payment until you confirm you've received your order — the bank plays the role of a trusted middleman so that nobody has to blindly trust a total stranger on the other side of the world.</p></div>
+  </section>
+
+  <section class="block dilemma" id="s11">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slide 11</span>
+    <h2>Three Phases of Finance</h2>
+    <p>An innovative venture's life, from tiny idea to giant company, typically passes through three stages — and each stage needs a different kind of legal protection to solve the double trust dilemma at that stage:</p>
+    <div class="three-col">
+      <div class="col-card"><h4>1. Relational Finance</h4><p style="margin:0;">Money from people you personally know — family, close friends. Trust is protected mainly by simple property rights and personal relationships, not by complicated law.</p></div>
+      <div class="col-card"><h4>2. Private Finance</h4><p style="margin:0;">Money from venture capitalists or banks, secured through formal, individually-negotiated contracts. Trust is protected by proper contract law.</p></div>
+      <div class="col-card"><h4>3. Public Finance</h4><p style="margin:0;">Money raised from the general public by selling shares/bonds. Trust is protected by an extra, heavier layer of law — securities law, corporate law, and bankruptcy law — which together are called "business law."</p></div>
+    </div>
+    <p>The key point: each stage needs a genuinely different body of law to solve the same underlying double trust dilemma, because the size of the deal and the number of strangers involved keeps growing.</p>
+  </section>
+
+  <section class="block dilemma" id="s12">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slide 12</span>
+    <h2>Scale of Business</h2>
+    <p>To grow the scale of a business beyond what relatives and friends can fund, an economy has to <strong>add</strong> private finance on top of relational finance — it doesn't replace it, it supplements it. As a country's wealth builds up, businesses increasingly use bank loans and other private-finance tools in addition to family money.</p>
+    <p>As countries become genuinely affluent (wealthy), they go a step further and increasingly add <strong>public finance</strong> — meaning they start selling stocks and bonds to the general public — on top of private finance.</p>
+    <p>The overall pattern: as law gets better, the available pool of finance widens — from relational, to private, to public — so more good ideas can find more available capital, and the whole economy grows as a result.</p>
+    <div class="example"><span class="label">Example</span>A small tea-stall owner might start with money borrowed from his uncle (relational). As the tea stall grows into a small chain, he might take a bank loan (private). If it becomes a nationwide brand, it might eventually launch an IPO and sell shares to the public on the stock exchange (public) — think of how a company like Zomato eventually became a publicly listed company that ordinary people can buy shares in.</div>
+  </section>
+
+  <section class="block dilemma" id="s1314">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slides 13–14</span>
+    <h2>Life Cycle of a Venture — Successful vs. Unsuccessful</h2>
+    <p>These two slides use a diagram (originally Figures 2.1 and 2.2 from Cooter's textbook) to show the profit journey of an innovative venture over time, and how having (or not having) a property right — like a patent — changes that journey completely.</p>
+
+    <h3>Both ventures start the same way</h3>
+    <ol class="step-list">
+      <li><h4>Development (loss)</h4><p>Before you can sell anything, you spend money building the product. Profit is negative here — the diagram shows a loss of "-8" — because you're only spending, not earning yet.</p></li>
+      <li><h4>Launch / Monopoly (big profit)</h4><p>The product launches, and because nobody else is selling anything like it yet, the innovator temporarily has a "monopoly" — the only seller in the market. Profit jumps to a healthy "+7" because customers have nowhere else to go.</p></li>
+    </ol>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Successful venture (Fig. 2.1)</h4>
+        <p>After the monopoly stage, there's a third stage: <strong>Imitation / Imperfect Competition.</strong> Other companies start copying the idea, but slowly, and the original innovator (protected by property rights like a patent) still earns a healthy "+4" profit because copying isn't instant or perfect. Only after that does profit settle down to "0" at <strong>Equilibrium / Perfect Competition</strong>, once everyone who wants to copy the idea has done so and competition has driven extra profit away.</p>
+      </div>
+      <div class="col-card">
+        <h4>Unsuccessful venture (Fig. 2.2)</h4>
+        <p>Here, the "Imitation / Imperfect Competition" stage is missing entirely. The moment the monopoly stage ends, profit crashes straight down to "0" at Equilibrium / Perfect Competition — with no in-between stage of gradually-declining extra profit. In plain terms: without strong-enough legal protection (like a patent), competitors can copy the idea almost immediately, wiping out the innovator's advantage far too fast for them to properly benefit from their own hard work.</p>
+      </div>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="220" x2="640" y2="220" stroke="#59564a" stroke-width="1.5"/>
+        <line x1="60" y1="220" x2="60" y2="30" stroke="#59564a" stroke-width="1.5"/>
+        <text x="350" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#59564a">Time</text>
+        <text x="30" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#59564a" transform="rotate(-90 30 120)">Profit</text>
+        <line x1="60" y1="150" x2="640" y2="150" stroke="#d6cfb8" stroke-dasharray="3 3"/>
+
+        <path d="M90,220 C130,220 130,150 170,150 C210,150 210,90 260,90 C330,90 350,110 420,120 C500,133 560,148 610,150" fill="none" stroke="#3f6b34" stroke-width="3"/>
+        <text x="620" y="145" font-family="Fraunces, serif" font-weight="700" font-size="12" fill="#3f6b34">Successful</text>
+
+        <path d="M90,220 C130,220 130,150 170,150 C210,150 210,90 260,90 C300,90 320,150 360,150" fill="none" stroke="#9c3a26" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="380" y="168" font-family="Fraunces, serif" font-weight="700" font-size="12" fill="#9c3a26">Unsuccessful</text>
+
+        <text x="115" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#59564a">Development</text>
+        <text x="215" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#59564a">Launch / Monopoly</text>
+        <text x="440" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#59564a">Imitation (successful venture only)</text>
+      </svg>
+      <div class="diagram-caption">Fig. 1 — Redrawn from Figures 2.1 &amp; 2.2: the successful venture (green) keeps earning through a slow "imitation" stage; the unsuccessful venture (red) crashes to zero immediately.</div>
+    </div>
+
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">Imagine you invent a genuinely new snack. For a while you're the only one selling it and you make great money. If the law protects your recipe (say, through a patent or trade secret protection), competitors can only copy you slowly and imperfectly, so you keep earning good profit for a while longer. But if there's no such legal protection, a big competitor can copy your snack overnight and start selling it cheaper — your extra profit disappears almost instantly.</p></div>
+  </section>
+
+  <section class="block dilemma" id="s1516">
+    <span class="badge dilemma">Part II · The Double Trust Dilemma</span>
+    <span class="eyebrow">Slides 15–16</span>
+    <h2>The Game Tree — Unsolved Problem, Then Proposed Solution</h2>
+    <p>These two slides (Figures 3.2 and 3.1 from the textbook) use a simple "game tree" — a diagram used in game theory to map out choices and their outcomes — to show, mathematically, exactly why the double trust dilemma is a real problem, and exactly how a fair, legally-enforced contract fixes it.</p>
+
+    <h3>The setup, in both diagrams</h3>
+    <p>Step 1 — the innovator creates an idea. Step 2 — the innovator explains the idea to the financier. At this point, the financier has to choose one of two paths, or the innovator can also choose to skip the financier altogether:</p>
+    <ul class="plain">
+      <li><strong>Path A:</strong> They work together — the innovator develops the idea using the financier's capital.</li>
+      <li><strong>Path B:</strong> The financier betrays the innovator — takes the idea (now that they know it) and develops it alone, cutting the innovator out.</li>
+      <li><strong>Path C:</strong> The innovator never approaches a financier at all, and develops the idea alone without any capital.</li>
+    </ul>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Slide 15 — The Unsolved Dilemma</h4>
+        <p>Here, there is no reliable, enforced agreement about how profits will be shared if they cooperate. So even Path A (working together) is risky: nothing stops the financier from grabbing almost the entire profit for himself, or nothing stops the innovator from doing the same. Because neither side can be sure they'll be treated fairly, this uncertainty makes people hesitant to cooperate at all — even though cooperating would create the most total value. This is exactly like a Prisoner's Dilemma: the best outcome for both requires trust, but with no legal guarantee, that trust is too risky to give.</p>
+      </div>
+      <div class="col-card">
+        <h4>Slide 16 — The Proposed Solution</h4>
+        <p>Here, a legally enforceable contract is put in place in advance, spelling out exactly how the proceeds will be divided if they cooperate (for example, financier gets the larger share since they're risking their capital, innovator gets a smaller but still positive share). Because this division is now guaranteed by an enforceable contract (rather than just a hope), both sides know in advance exactly what they'll get — so cooperating becomes the safe, rational choice for both of them.</p>
+      </div>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="115" width="90" height="40" rx="8" fill="#f5ecd3" stroke="#a3781f"/>
+        <text x="65" y="139" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="12">Innovator</text>
+        <rect x="230" y="60" width="100" height="40" rx="8" fill="#dde8ee" stroke="#33546b"/>
+        <text x="280" y="84" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="12">Financier</text>
+        <path d="M110,135 L230,80" stroke="#59564a" stroke-width="1.5"/>
+        <path d="M330,80 L470,35" stroke="#59564a" stroke-width="1.5"/>
+        <text x="480" y="30" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3f6b34">Cooperate → fair split (with law)</text>
+        <path d="M330,100 L470,110" stroke="#59564a" stroke-width="1.5"/>
+        <text x="480" y="115" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9c3a26">Financier alone → innovator gets 0</text>
+        <path d="M110,155 L470,205" stroke="#59564a" stroke-width="1.5"/>
+        <text x="480" y="210" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#59564a">Innovator alone, no capital → small gain</text>
+      </svg>
+      <div class="diagram-caption">Fig. 2 — Simplified game tree: without an enforceable contract, the "cooperate" branch is too risky to trust; with one, it becomes the obviously best choice for both sides.</div>
+    </div>
+
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">It's the difference between a verbal promise between two strangers ("I promise I'll split the profit fairly with you") and a signed, court-enforceable contract that says exactly "you get 33%, I get 67%." The verbal promise can be broken with no consequences. The signed contract can't — so people are far more willing to actually team up once it exists.</p></div>
+  </section>
+
+  <!-- ================= PART III ================= -->
+
+  <section class="block wealth" id="s17">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 17</span>
+    <h2>Makers and Takers of Wealth</h2>
+    <p>Every country has two kinds of economic actors: <strong>makers</strong> of wealth (people who genuinely create new value — inventors, workers, entrepreneurs) and <strong>takers</strong> of wealth (people who grab value that someone else created, without creating anything new themselves). Every country has both — the real question is the <em>balance</em> between them, and law is what tips that balance.</p>
+    <p>To protect the makers, a country needs several different types of law working together: <strong>property law, contract law, criminal law, finance law, corporate law, regulation, antitrust (anti-monopoly) law, labour law, tax law, and tort law</strong> (the law of civil wrongs, like negligence).</p>
+    <div class="callout"><span class="label">The core insight</span>When law lets creative, hardworking people keep a fair share of what they build, the state is quietly directing everyone's energy and ambition toward making the whole nation richer — because people get richer by making things others want. But when the law instead allows powerful people to simply <em>take</em> wealth from its makers, the state ends up directing people's energy toward making themselves richer by making the nation poorer.</div>
+  </section>
+
+  <section class="block wealth" id="s18">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 18</span>
+    <h2>Takers of Wealth</h2>
+    <p>The slide lists concrete examples of "takers": frauds, autocrats (dictators), commissars (a term for powerful communist-party officials in the old Soviet system, used here as an example of unaccountable officials), cartels, stock manipulators, corrupt trade unions, bribe-seeking politicians, gangsters, and monopolists of various kinds.</p>
+    <p>It groups all the ways to take wealth from other people into three broad categories:</p>
+    <div class="three-col">
+      <div class="col-card"><h4>1. Criminal</h4><p style="margin:0;">Theft and bribes — simply breaking the law to grab money that belongs to someone else.</p></div>
+      <div class="col-card"><h4>2. Political</h4><p style="margin:0;">Subsidies and regulations — using political influence to get unfair government favours at everyone else's expense.</p></div>
+      <div class="col-card"><h4>3. Market power</h4><p style="margin:0;">Cartels and monopolies — using dominant market position to overcharge customers, without actually improving the product.</p></div>
+    </div>
+  </section>
+
+  <section class="block wealth" id="s19">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 19</span>
+    <h2>Keeping What You Make: Intellectual Property Rights (IPR)</h2>
+    <p>This slide poses a real policy question: should officials in countries like China and Brazil actively stop the piracy (illegal copying) of intellectual property — patents, copyrights, trademarks — or should they quietly "look the other way" and let it happen?</p>
+    <p>Different countries genuinely prefer different answers, and it's not random — it depends on whether the country has more <em>creators</em> or more <em>users</em> of intellectual property:</p>
+    <ul class="plain">
+      <li><strong>Countries with more creators</strong> — those with highly educated people, well-equipped research laboratories, and strong universities — tend to <em>favour restrictions on copying</em>, because their citizens are the ones being copied, and stronger IP law protects their income.</li>
+      <li><strong>Countries with more users than creators</strong> — tend to <em>favour free copying</em>, because their citizens mostly benefit from cheap copies rather than losing income from being copied.</li>
+    </ul>
+    <p>The slide's concrete example: India and Latin America historically refused to recognise foreign pharmaceutical patents, which meant their citizens could enjoy cheap versions of medicines that were originally invented abroad but manufactured locally at low cost (this refers to how India became a major source of affordable generic medicines).</p>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">If your country invents most of the world's new medicines, you want strong patent laws so inventors get paid and keep inventing. If your country mostly needs to buy those medicines cheaply for its citizens, you'd rather have weak patent laws so generic (copy) versions can be made cheaply at home.</p></div>
+  </section>
+
+  <section class="block wealth" id="s20">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 20</span>
+    <h2>Conflicting Interests</h2>
+    <p>Naturally, when the "users" of an idea and the "creators" of that idea live in different countries, tension rises between those countries — especially around how strictly IP law is actually enforced.</p>
+    <p>The slide's example: American businesspeople, politicians, and diplomats have historically criticised ("scolded") China, India, and Brazil for weak enforcement of intellectual property rights.</p>
+    <p>From the other side's point of view: these countries (with relatively fewer creators and more users) sometimes find it more economically sensible, in the short run, to copy American software, Japanese hardware, German pharmaceuticals, and Italian designs, rather than spending heavily to invent all of these things themselves from scratch.</p>
+  </section>
+
+  <section class="block wealth" id="s21">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 21</span>
+    <h2>An Implicit Bargain: WTO and WIPO</h2>
+    <p>Given this built-in tension between rich "creator" countries and poorer "user" countries, the slide explains how an unspoken, informal trade-off ("implicit bargain") developed between them to ease that tension:</p>
+    <ol class="step-list">
+      <li><h4>Poor countries want market access</h4><p>Countries with low labour costs want to be able to export their manufactured goods (like textiles or electronics assembly) to rich countries with much higher labour costs.</p></li>
+      <li><h4>Rich countries want IP protection</h4><p>Countries with strong technical/creative industries want poorer countries to recognise and enforce intellectual property rights, so their inventions and creative works don't get freely copied.</p></li>
+      <li><h4>The trade: WTO membership</h4><p>Rich countries support poor countries' applications to join the <strong>World Trade Organization (WTO)</strong>, agreeing to accept imports from them. This benefits consumers in rich countries (cheaper goods) but can hurt workers there in industries affected by the competition.</p></li>
+      <li><h4>In return: WIPO membership</h4><p>In exchange, countries seeking to join the WTO must also join the <strong>World Intellectual Property Organization (WIPO)</strong> and agree to recognise and protect intellectual property rights.</p></li>
+    </ol>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">It's essentially a global deal: "We (rich countries) will let you sell your goods in our markets, but in exchange, you (poorer countries) have to stop letting your companies freely copy our inventions and brands."</p></div>
+  </section>
+
+  <section class="block wealth" id="s22">
+    <span class="badge wealth">Part III · Makers, Takers &amp; IP</span>
+    <span class="eyebrow">Slide 22</span>
+    <h2>Enforcement, China's WTO Entry, and How Development Shifts Incentives</h2>
+    <p>When poor countries fail to properly protect intellectual property, WTO rules allow rich countries to formally start legal proceedings within the WTO system, and potentially retaliate by restricting imports from that country.</p>
+    <p><strong>Real example:</strong> after fifteen years of negotiation, the WTO admitted China as a member in 2001, with the support of the United States. China had historically tolerated a fair amount of piracy of foreign companies' intellectual property — but by joining the WTO, China took on a higher risk of formal consequences if it continued that practice.</p>
+    <p>Separately from all this diplomacy, the slide makes an interesting structural point: as an economy develops, it naturally shifts in a direction that favours <em>better</em> legal protection of creativity — almost automatically, without anyone forcing it to. Here's the pattern:</p>
+    <ol class="plain">
+      <li>Newly industrialising countries focus on <strong>mass production of standardised goods</strong> (like basic garments or toys), which gives an advantage to countries with lots of low-wage, less-educated workers.</li>
+      <li>As education levels and wages rise, the country's production mix shifts toward <strong>higher-quality goods.</strong></li>
+      <li>Eventually, with even better-educated, higher-paid workers, the mix shifts toward <strong>innovative products</strong> — meaning the country now has its own valuable ideas worth protecting, and naturally starts wanting stronger IP law for its own benefit.</li>
+    </ol>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">A country that mostly copies today may become a country with plenty of its own inventions to protect tomorrow — and at that point, it will want strong IP law for exactly the same selfish reasons the "rich" countries wanted it earlier.</p></div>
+  </section>
+
+  <!-- ================= PART IV ================= -->
+
+  <section class="block contract" id="s23">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 23</span>
+    <h2>Doing What You Say — Contracts</h2>
+    <p>Making a promise is easy; making sure people actually keep their promises is the hard part. The slide connects this directly back to the "three phases of finance" from Slide 11 — each phase of finance has a matching type of punishment ("sanction") for someone who breaks their promise:</p>
+    <div class="three-col">
+      <div class="col-card"><h4>Relational contracts</h4><p style="margin:0;">Promises between people who know each other (like relatives) — enforced using <strong>social sanctions</strong> (embarrassment, loss of reputation, being cut off).</p></div>
+      <div class="col-card"><h4>Private contracts</h4><p style="margin:0;">Individually negotiated promises between non-relatives, like a bank loan — enforced using <strong>civil sanctions</strong> (you can be sued in court) as well as social sanctions.</p></div>
+      <div class="col-card"><h4>Public (market) contracts</h4><p style="margin:0;">Promises supporting exchanges in competitive, standardised markets, like buying shares on a stock exchange — enforced using <strong>regulatory sanctions</strong> (fines/penalties from a regulator) as well as civil and social sanctions.</p></div>
+    </div>
+    <p>An important nuance: as a developing country's legal system becomes more reliable, business gradually shifts toward these more "law-intensive" forms of contracting (private, then public) — but without completely abandoning the simpler, less law-intensive relational contracts, which still remain useful for smaller or more personal dealings.</p>
+  </section>
+
+  <section class="block contract" id="s24">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 24</span>
+    <h2>Contracts and Sanctions, in Detail</h2>
+    <p>This slide restates and slightly expands the three-way split from Slide 23:</p>
+    <table class="data">
+      <tr><th>Contract type</th><th>Sanction used</th><th>What that means</th></tr>
+      <tr><td>Relational contract</td><td>Social sanctions</td><td>The three main social sanctions are: <strong>reciprocity</strong> (I'll treat you well only if you treat me well), <strong>reputation</strong> (word gets around if you cheat someone), and <strong>ostracism</strong> (the group simply stops dealing with you).</td></tr>
+      <tr><td>Private contract</td><td>Civil sanctions</td><td>You can be taken to a state civil court, which can order you to pay damages or perform the contract.</td></tr>
+      <tr><td>Public contract</td><td>Regulatory sanctions</td><td>A regulatory body (like a securities regulator) can fine you, suspend you, or otherwise penalise you.</td></tr>
+    </table>
+    <p>The slide re-emphasises: where the state doesn't enforce contracts effectively, businesses are forced to fall back on personal relationships. But modern, large-scale business absolutely requires dealing with people who are not your relatives or friends — so relying only on relationships puts a hard ceiling on how big a business (or an economy) can grow.</p>
+  </section>
+
+  <section class="block contract" id="s25">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 25</span>
+    <h2>The Pros and Cons of Relational Contracting</h2>
+    <p>Relational contracting (dealing only with people you know) does have one real benefit: it builds trust. But it comes at a real cost too — <strong>it reduces competition</strong>, because loyalty to a known partner means you don't shop around for the cheapest seller, the richest buyer, the hardest-working employee, or the best available creator. You stick with your known contact "for reasons of history and sentiment," even if a stranger might offer a better deal.</p>
+    <div class="example">
+      <span class="label">Example — the tea cooperative</span>
+      Imagine a village tea-growers' cooperative (this mirrors the well-known "Palampur" example many Indian students study in school) that has always bought its coal for tea processing from the same coal supplier, simply because that relationship is trusted. If the state enforced contracts more effectively, the cooperative could instead invite competitive bids from many coal suppliers for future delivery — getting a better price without needing to stockpile extra coal "just in case." Because such future contracts aren't reliably enforceable everywhere, businesses instead keep larger backup inventories (stock) to protect themselves — statistical research cited in the slide shows that comparable factories (like cement plants or breweries) keep <strong>30% to 50% higher inventories</strong> in countries with weak contract law compared to countries with strong contract law.
+    </div>
+    <p>There is also a social cost, not just an economic one: relational contracting can encourage discrimination and mistrust between different groups of people, because insiders (people already inside the trusted circle) often give each other lower prices, higher wages, and fairer treatment than they give to outsiders.</p>
+  </section>
+
+  <section class="block contract" id="s26">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 26</span>
+    <h2>Private Contracts and Civil Sanctions</h2>
+    <p>Nobody has enough relatives, friends, or repeat customers to reach the scale of business needed for real prosperity. Relying only on relational contracting keeps the scale of cooperation narrow, reduces competition (as just discussed), and completely fails in two common situations: one-time transactions (you'll likely never deal with this person again) and very high-value transactions (too much money is at stake to rely on trust alone).</p>
+    <p>For an economy to develop, it must extend cooperation beyond personal relationships to include total strangers. But when dealing with strangers, simple social sanctions (reputation, ostracism) are not enough protection against people who might be unreliable, careless, unlucky, confused, or outright dishonest — liars, con artists, and cheats.</p>
+    <p>This is exactly what a <strong>"private contract"</strong> is: a promise where, if it's broken, the person who was cheated can get a real remedy from a state court (or a similar official body), rather than just relying on the other person's guilty conscience or fear of gossip.</p>
+  </section>
+
+  <section class="block contract" id="s27">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 27</span>
+    <h2>How Effective Is a Private Contract?</h2>
+    <p>Unlike relational contracts, when a private contract is broken, the remedy comes from a <strong>state sanction</strong> (a court ruling), not merely a social one. When this works properly, private contracts let complete strangers commit to keeping their word — meaning strangers can safely cooperate on deals even when very large sums of money are involved.</p>
+    <p>But the flip side is also true: private contracts become ineffective when the threat of a state sanction is too weak, too slow, or too unreliable to actually give a self-interested person enough incentive to keep their promise. In such cases, a signed contract offers little real protection, and the slide notes that this specific weakness particularly affects poor countries, holding back business cooperation there.</p>
+  </section>
+
+  <section class="block contract" id="s28">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 28</span>
+    <h2>From "Specific Performance" to "Money Damages"</h2>
+    <p>When someone breaks a contract, a court can generally choose between two very different types of remedy:</p>
+    <div class="two-col">
+      <div class="col-card"><h4>Specific performance</h4><p style="margin:0;">The court forces the person who broke the promise to actually go ahead and do exactly what they originally promised — deliver the exact goods, complete the exact service.</p></div>
+      <div class="col-card"><h4>Money damages</h4><p style="margin:0;">Instead of forcing the exact original promise, the court simply orders the promise-breaker to pay financial compensation for the loss caused.</p></div>
+    </div>
+    <p>The slide's insight: as an economy becomes more commercialised and monetised, with thick markets (lots of buyers and sellers) and freely-moving prices, the <em>preferred</em> remedy naturally tilts toward money damages. Why? Because if there are plenty of alternative sellers available, the wronged party can usually just go and buy a substitute somewhere else — so being paid the difference in money is often just as good as, and much faster than, forcing the original seller to comply.</p>
+    <p><strong>Real example given:</strong> European countries that moved from communism to capitalism after 1989 shifted from favouring specific performance toward favouring money damages — and China has apparently followed a similar path.</p>
+  </section>
+
+  <section class="block contract" id="s29">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 29</span>
+    <h2>Public Contracts and Regulatory Sanctions</h2>
+    <p>For simple products like ordinary food items, the seller usually knows only slightly more about quality than the buyer — the "information gap" is small and easy to close just by looking or tasting. But for complicated financial contracts — insurance, loans, mortgages, employment contracts — this information gap between the seller and the buyer is much wider, and much harder to close just by inspection.</p>
+    <p>Think about how much blind trust these situations actually require: people who buy health insurance must trust their insurer will actually pay out reasonable claims; lenders must trust that borrowers will actually repay their loans; shareholders must trust that a company's financial audits are honest; and employees must trust the people managing their pension fund.</p>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">You can tell if an apple is rotten just by looking at it. You cannot tell, just by looking, whether an insurance company will actually honour your claim ten years from now, or whether a company's "audited" accounts are genuinely honest. This deeper, harder-to-check kind of trust needs a stronger tool than an ordinary contract — it needs a <strong>regulator</strong> watching over the whole market.</p></div>
+  </section>
+
+  <section class="block contract" id="s30">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 30</span>
+    <h2>Standardization</h2>
+    <p>One powerful tool regulators use to increase competition in these hard-to-verify markets is enforcing <strong>standardised terms</strong> — meaning the same words must mean exactly the same thing no matter who uses them.</p>
+    <p>Once law standardises the meaning of terms, one seller can no longer secretly mean something different by "2 kilograms of rice" than another seller does, and one company can no longer secretly mean something different by "audited books" than another company does.</p>
+    <p>With standardisation in place, buyers can easily compare offers across many different sellers without having to individually investigate or negotiate every single one — for example, buyers can simply purchase stocks from whichever seller is cheapest on a stock exchange like the Singapore stock exchange, trusting that a "share" means the exact same legal thing regardless of who is selling it. Without standardisation, every single deal would need separate, costly negotiation, adding real "transaction costs" to every trade.</p>
+  </section>
+
+  <section class="block contract" id="s31">
+    <span class="badge contract">Part IV · Contracts &amp; Sanctions</span>
+    <span class="eyebrow">Slide 31</span>
+    <h2>Price Terms and Non-Price Terms</h2>
+    <p>As the legal system in a country gets stronger, people start buying more packaged food, health insurance, stocks, and things like refrigerators purchased on credit — all products that rely heavily on trust in things you can't directly inspect.</p>
+    <p>Markets get closer to the textbook idea of <strong>"perfect competition"</strong> (where buyers and sellers compete purely on price) only when the underlying quality of the good is uniform across all sellers. For example, coal buyers can compete purely on price when they can correctly trust that any coal officially labelled "Grade A" really is the same quality no matter who sells it.</p>
+    <p>The catch: most real-world goods are naturally different from each other in quality ("heterogeneous"). To get a high level of pure price competition going, you first need to standardise all the <em>non-price</em> terms too — things like weight, colour, freshness, promptness of delivery, guarantees, warranties, risk coverage, liability, and service quality.</p>
+    <p>The contracts that hold together these standardised, competitive public markets are what the deck calls <strong>"public-market contracts,"</strong> or simply "public contracts" — the same term introduced back in Slide 23.</p>
+  </section>
+
+  <!-- ================= PART V ================= -->
+
+  <section class="block bank" id="s32">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 32</span>
+    <h2>Giving Credit to Credit — Finance and Banking</h2>
+    <p>This slide introduces the final major theme: the health of a country's financial system (banks, in particular) is directly tied to whether its economy grows or shrinks. When the financial system works well, economies grow. When the financial system fails, economies decline.</p>
+    <p>Where there is real competition among banks and a good regulatory framework watching over them, banks are pushed to relentlessly search out and fund the most genuinely profitable investments and innovations — because a bank that doesn't do this will simply lose customers to a bank that does.</p>
+    <p>Where there is little competition or a bad (weak/corrupt) regulatory framework, banks may fail to fund genuinely profitable innovations at all — or, even worse, they may actively destabilise the whole economy (for example, by making reckless loans that later collapse, similar in spirit to what happens in a financial crisis).</p>
+  </section>
+
+  <section class="block bank" id="s33">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 33</span>
+    <h2>Relational Banking</h2>
+    <p><strong>Relational banking</strong> refers to informal, trust-based financial arrangements like <strong>chit funds</strong> and cooperative banks — pooled-savings groups where members contribute regularly and take turns receiving a lump sum. These played an important historical role even in today's rich countries, and they continue to be very important in poorer countries even today.</p>
+    <p>As chit funds grew larger and started including people who were no longer close personal acquaintances (i.e., strangers), governments introduced laws to regulate them — for instance, requiring large chit funds to formally register and comply with state regulations, precisely because purely social trust stops being reliable once the group grows beyond people who personally know each other.</p>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">A small chit fund among ten neighbours who all know each other can run on trust alone. A giant chit fund with thousands of unknown members across a whole state cannot — it needs actual regulation, exactly like the private/public contract discussion earlier in the deck.</p></div>
+  </section>
+
+  <section class="block bank" id="s34">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 34</span>
+    <h2>Expanding the Circle — Three Formal Banking Activities</h2>
+    <p>Moving beyond informal relational lending, the deck now covers three formal types of financial institutions, which differ in where their money comes from and what they use it for:</p>
+    <div class="three-col">
+      <div class="col-card"><h4>Commercial banks</h4><p style="margin:0;">Take deposits from ordinary savers and make loans that are secured by collateral (property pledged as a guarantee).</p></div>
+      <div class="col-card"><h4>Investment banks</h4><p style="margin:0;">Use the money they raise by selling their own stocks and bonds to invest directly in other companies.</p></div>
+      <div class="col-card"><h4>Brokers</h4><p style="margin:0;">Receive and carry out orders to buy or sell stocks and bonds on behalf of clients, earning a commission for each trade.</p></div>
+    </div>
+  </section>
+
+  <section class="block bank" id="s35">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 35</span>
+    <h2>Commercial Banking</h2>
+    <p>To reduce the risk of lending money, commercial banks mostly require the borrower to put up <strong>collateral</strong> — land, buildings, machines, inventories, or other financial assets pledged as security. If the borrower fails to repay ("defaults"), the bank has the legal right to seize the collateral and sell it to recover the debt.</p>
+    <p>Here's the elegant part: collateral effectively <strong>cuts the double trust dilemma in half.</strong> The bank only needs to keep an eye on the collateral (to make sure it's safe and still there) — it does <em>not</em> need to know the borrower's actual trade secrets or detailed business plan. This is much simpler than the full double trust problem from Slide 9, because the bank isn't relying on the success of the idea itself — only on the value of the pledged property.</p>
+    <div class="example"><span class="label">Example</span>A shopkeeper who takes a bank loan against his shop's property doesn't need to explain his exact business strategy to the bank in detail — the bank just needs to make sure the shop itself (the collateral) is worth enough to cover the loan if things go wrong.</div>
+  </section>
+
+  <section class="block bank" id="s36">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 36</span>
+    <h2>Investment Banking</h2>
+    <p>Institutions doing investment-banking-style activities may be called "banks," or they may go by other names — venture capitalists, hedge funds, wealth managers, private equity firms. Unlike commercial banks, which take deposits that can be withdrawn any time, investment banks mainly raise money by selling their own bonds and stock. The exact terms of their involvement in a company (for example, whether they get a seat on the board of directors) are individually negotiated.</p>
+    <p>Investment banks don't just lend money and wait for fixed repayments — they actually <strong>share in the borrower's risk of failure, in exchange for a share of its gains if it succeeds.</strong> To properly judge that risk, the investment bank needs to know the borrower's real secrets and business plan in detail — meaning the entrepreneur must fully disclose confidential information to get the investment banker's money.</p>
+    <div class="callout"><span class="label">Why this is harder than commercial banking</span>In investment banking, the trust problem is genuinely <strong>double-sided</strong>, just like the original double trust dilemma from Slide 9: the investment bank must trust the entrepreneur with its money, and the entrepreneur must trust the investment bank with its secrets. By contrast, commercial banks (Slide 35) mostly avoid this because their loans are secured by collateral — their trust problem is only <strong>single-sided.</strong></div>
+  </section>
+
+  <section class="block bank" id="s37">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 37</span>
+    <h2>How Investment Banking Solves the Double Trust Dilemma</h2>
+    <p>Investment banking mainly solves its version of the double trust dilemma by <strong>aligning the interests</strong> of the banker and the entrepreneur, so that both want the exact same outcome — a successful company.</p>
+    <p><strong>Real example given:</strong> in Silicon Valley, the founders of a startup typically expect to gain far more money from the company's genuine success than they could ever gain by simply stealing the money that investors put into it. Complicated financial instruments — preferred stock, options to buy shares, options to sell shares — are specifically designed to create exactly this expectation.</p>
+    <p>Here's the underlying logic: a genuinely successful company is worth much more as a whole, ongoing business than the sum of its individual assets (machines, cash, office furniture). So a founder who "steals" or loots the company's assets actually gains far less than what they'd gain by making the company genuinely succeed. This fact is precisely what deters managers from stealing — if managers stand to personally gain a big share of a successful company's value, they gain more by helping it succeed than by looting it.</p>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">If a founder owns a large chunk of a company that could become worth ₹1,000 crore, why would they steal ₹10 lakh in company cash and go to jail, when playing fair could make them personally many times richer? Good contracts are designed to make honesty simply the more profitable choice.</p></div>
+  </section>
+
+  <section class="block bank" id="s38">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 38</span>
+    <h2>Alignment of Interests</h2>
+    <p>Contracts and business law don't just passively record a deal — they actively help <em>induce</em> (create) this alignment of interests between investors and the managers who run the company day to day.</p>
+    <p>One obvious way to protect investors is to make them "insiders" too — for example, by giving them board seats, letting them designate company officers, or letting them control the compensation committee (the group that decides how much executives get paid). As insiders, these investors/bankers can detect sneaky, dishonest behaviour ("sleight-of-hand") far more easily than an ordinary outside investor with no access to internal information could.</p>
+    <p>The flip side: when contract law and business law are weak or unreliable, investment banking suffers badly, and this directly slows down a country's economic growth, since good ideas struggle to find willing investors under those conditions.</p>
+  </section>
+
+  <section class="block bank" id="s39">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 39</span>
+    <h2>Law Tilts Finance</h2>
+    <p>Bringing several threads together: there are three general ways to build trust between investors and the insiders who manage a company — <strong>relationships, private contracts, and public markets</strong> (this echoes Slide 11's "three phases of finance").</p>
+    <p>Because private finance (bank loans, venture capital) requires a somewhat less demanding, less sophisticated legal system than public finance (stock markets) does, <strong>weak law tilts an economy's financing toward private deals</strong> arranged through banks, and away from open public markets.</p>
+    <p>Conversely, when a country's legal system genuinely strengthens, public stock markets start playing a much bigger, more decisive role. The slide cites real research findings: better banking law statistically leads to more activity on bond and stock markets, and it can be shown decisively that stocks are traded far more actively in rich countries than in low- or middle-income countries.</p>
+  </section>
+
+  <section class="block bank" id="s40">
+    <span class="badge bank">Part V · Finance &amp; Banking</span>
+    <span class="eyebrow">Slide 40</span>
+    <h2>The Heavy Economic Cost of Relying on Bank Credit Instead of Public Finance</h2>
+    <p>During a period of rapid industrialisation, a country's laws around contracts, corporations, and finance are usually still underdeveloped — so bank credit (loans) tends to dominate over stock financing simply because the legal groundwork for a proper stock market isn't ready yet. The slide gives Germany's historical industrialisation as a real example where bank credit played this pivotal, central role.</p>
+    <p>But this natural tilt toward bank credit — caused purely by weak law, not by genuine preference — carries a real economic cost: it <strong>dampens risk-taking and slows down innovation.</strong> Here's exactly why, using the slide's own example:</p>
+    <ol class="step-list">
+      <li><h4>An entrepreneur starts with his own money, then takes a bank loan</h4><p>Bank loans (bank credit) come with fixed repayment obligations, regardless of how the business is actually performing.</p></li>
+      <li><h4>If revenue doesn't arrive fast enough, the business goes bankrupt</h4><p>Because loan repayments are fixed and non-negotiable, even a temporary rough patch can force the entrepreneur into bankruptcy, wiping out his entire investment.</p></li>
+      <li><h4>Compare this to stock financing</h4><p>If the entrepreneur could instead raise money by selling stock (shares), there would be no fixed repayment obligation at all — investors share in the ups and downs instead of demanding a guaranteed fixed amount.</p></li>
+      <li><h4>The result: stock financing allows safer risk-taking</h4><p>A temporary downturn wouldn't threaten to bankrupt the business, because there's no rigid repayment schedule to miss. With access to stock financing, an entrepreneur could grow the company faster while carrying much less personal risk.</p></li>
+    </ol>
+    <div class="eli5"><span class="label">In the simplest words possible</span><p style="margin:0;">A bank loan is like a fixed monthly rent you must pay no matter what — miss it, and you could lose everything. Selling shares is more like inviting business partners who share your good months <em>and</em> your bad months with you — nobody demands a fixed payment you might not be able to afford. That's why countries with strong-enough law to support real stock markets tend to see entrepreneurs take bigger, more innovative risks.</p></div>
+  </section>
+
+  <!-- ================= SUMMARY ================= -->
+
+  <section class="block" id="summary">
+    <span class="eyebrow">Putting it all together</span>
+    <h2>Everything on One Page</h2>
+    <p class="sub">One table tying together the whole deck's argument, from start to finish</p>
+
+    <table class="data">
+      <tr><th>Stage of the argument</th><th>Core idea, in one line</th></tr>
+      <tr><td>Why nations are poor or rich</td><td>Not mainly about people's talent — mainly about whether good <strong>law</strong> exists to support innovation and trade.</td></tr>
+      <tr><td>The core problem</td><td>Growth needs an <strong>innovator</strong> (idea) and a <strong>financier</strong> (money) to team up, but each fears being cheated by the other — the <strong>Double Trust Dilemma.</strong></td></tr>
+      <tr><td>How trust scales up</td><td>Trust moves through three stages as a venture grows: <strong>relational → private → public</strong> finance, each needing progressively stronger law.</td></tr>
+      <tr><td>Makers vs. takers</td><td>Good law lets people who <em>create</em> wealth keep it; bad law lets people who <em>take</em> wealth (fraud, cartels, corruption) get away with it.</td></tr>
+      <tr><td>Intellectual property</td><td>Countries balance rules on copying based on whether they mostly <em>create</em> ideas or mostly <em>use</em> them — smoothed globally by the WTO/WIPO bargain.</td></tr>
+      <tr><td>Contracts and sanctions</td><td>Three levels of promise-keeping — <strong>social, civil, and regulatory</strong> sanctions — match the three levels of finance.</td></tr>
+      <tr><td>Finance and banking</td><td>Commercial banks solve trust with <strong>collateral</strong> (single-sided problem); investment banks solve it by <strong>aligning interests</strong> (double-sided problem); weak law pushes economies toward riskier bank credit instead of safer stock financing.</td></tr>
+    </table>
+
+    <div class="quiz-box">
+      <span class="label">Quick self-check</span>
+      <p>Try answering these without scrolling up:</p>
+      <ul class="plain">
+        <li>In your own words, what exactly is the "double trust dilemma"?</li>
+        <li>What is a "letter of credit," and what problem does it solve?</li>
+        <li>Name the three phases of finance and their matching type of legal sanction.</li>
+        <li>Why does collateral "halve" the double trust dilemma for a commercial bank?</li>
+        <li>Why is the trust problem "double-sided" for investment banks but "single-sided" for commercial banks?</li>
+        <li>Why does weak contract law lead businesses to keep larger inventories?</li>
+        <li>Why does bank credit (compared to stock financing) discourage risk-taking?</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Built from every slide of <em>"The Double Trust Dilemma — Law and Growth Economics"</em> (based on Robert Cooter's framework). Every point from the original deck is kept — plain-language explanations, everyday examples, and redrawn diagrams have been added purely to make each idea easy to follow for a first-time reader.
+  </footer>
+
+</main>
+</div>
+
+<a href="#" class="jump-top" id="jumpTop">↑</a>
+
+<script>
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section.block');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const id = e.target.id;
+        const match = document.querySelector('.nav-link[href="#'+id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-10% 0px -70% 0px'});
+  sections.forEach(s=>io.observe(s));
+
+  const jumpBtn = document.getElementById('jumpTop');
+  window.addEventListener('scroll', ()=>{ jumpBtn.classList.toggle('show', window.scrollY > 600); });
+  jumpBtn.addEventListener('click', (e)=>{ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
